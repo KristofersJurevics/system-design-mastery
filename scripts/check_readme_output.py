@@ -57,7 +57,12 @@ def check_chapter(chapter: Path) -> list[str]:
     blocks = BLOCK_PATTERN.findall(readme.read_text(encoding="utf-8"))
     if len(blocks) != 1:
         return [f"{chapter.name}: expected 1 demo-output block in README, found {len(blocks)}"]
-    expected, actual = normalise(blocks[0]), normalise(run_demo(chapter))
+    try:
+        actual = normalise(run_demo(chapter))
+    except (RuntimeError, subprocess.TimeoutExpired) as exc:
+        return [f"{chapter.name}: demo failed: {exc}"]
+
+    expected = normalise(blocks[0])
     if expected == actual:
         return []
     diff = difflib.unified_diff(expected, actual, "README.md", "python demo.py", lineterm="")
