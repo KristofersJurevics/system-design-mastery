@@ -174,6 +174,9 @@ Questions, ideas or something you built on a chapter? Start a thread in [Discuss
   <a href="https://github.com/rohit51420"><img src="assets/contributors/rohit51420.svg" width="136" alt="Rohit Bhattacharyay"></a>
   <a href="https://github.com/Aadithya-kl"><img src="assets/contributors/Aadithya-kl.svg" width="136" alt="K L Aadithya"></a>
   <a href="https://github.com/Dani-Google"><img src="assets/contributors/Dani-Google.svg" width="136" alt="Danish Dev"></a>
+  <a href="https://github.com/Abdulrehman1978"><img src="assets/contributors/Abdulrehman1978.svg" width="136" alt="Abdulrehman Satkut"></a>
+  <a href="https://github.com/qorud02"><img src="assets/contributors/qorud02.svg" width="136" alt="Kyunghan Bae"></a>
+  <a href="https://github.com/haseemajaz"><img src="assets/contributors/haseemajaz.svg" width="136" alt="Haseem Ajaz"></a>
 </p>
 
 If this repo helped a concept click, a star helps the next learner find it.
