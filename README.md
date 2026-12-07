@@ -173,6 +173,7 @@ Questions, ideas or something you built on a chapter? Start a thread in [Discuss
   <a href="https://github.com/Tejaa11"><img src="assets/contributors/Tejaa11.svg" width="136" alt="Tejas Dadhich"></a>
   <a href="https://github.com/rohit51420"><img src="assets/contributors/rohit51420.svg" width="136" alt="Rohit Bhattacharyay"></a>
   <a href="https://github.com/Aadithya-kl"><img src="assets/contributors/Aadithya-kl.svg" width="136" alt="K L Aadithya"></a>
+  <a href="https://github.com/Dani-Google"><img src="assets/contributors/Dani-Google.svg" width="136" alt="Danish Dev"></a>
 </p>
 
 If this repo helped a concept click, a star helps the next learner find it.
