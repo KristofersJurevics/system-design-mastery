@@ -32,10 +32,10 @@ All in [search.py](search.py):
 
 - [`tokenize`](search.py#L34-L35): lowercase, split on anything that isn't a letter or digit, drop stop words.
 - [`InvertedIndex.add`](search.py#L47-L58): count each word once per document and append the ID to its postings list. IDs arrive in increasing order, so the lists stay sorted for free ([line 57](search.py#L57)).
-- [`search_all`](search.py#L60-L82): sort the lists by length and start from the shortest ([line 66](search.py#L66)), then merge-walk each next list, or switch to binary search when it is more than 8 times longer ([line 68](search.py#L68)).
-- [`_probe`](search.py#L84-L95): the binary-search intersection. It counts the steps a binary search takes, so the demo can report a fair "postings checked".
-- [`bm25`](search.py#L97-L113): idf on [line 106](search.py#L106), saturating and length-normalized tf on [line 111](search.py#L111).
-- [`complete`](search.py#L115-L125): two `bisect` calls find the block of words that start with the prefix.
+- [`search_all`](search.py#L60-L83): sort the lists by length and start from the shortest ([line 67](search.py#L67)), then merge-walk each next list, or switch to binary search when it is more than 8 times longer ([line 69](search.py#L69)).
+- [`_probe`](search.py#L85-L96): the binary-search intersection. It counts the steps a binary search takes, so the demo can report a fair "postings checked".
+- [`bm25`](search.py#L98-L114): idf on [line 107](search.py#L107), saturating and length-normalized tf on [line 112](search.py#L112).
+- [`complete`](search.py#L116-L126): two `bisect` calls find the block of words that start with the prefix.
 
 ## Run it
 
