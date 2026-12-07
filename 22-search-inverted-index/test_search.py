@@ -41,6 +41,14 @@ class SearchAllTest(unittest.TestCase):
         self.assertEqual(index.search_all("purple"), [])
         self.assertEqual(index.search_all("the and"), [])
 
+        def test_single_word_result_is_a_copy(self) -> None:
+            index = InvertedIndex()
+            index.add(1, "red cat")
+            index.add(2, "blue cat")
+            result = index.search_all("cat")
+            result.remove(1)
+            self.assertEqual(index.search_all("cat"), [1, 2])
+
     def test_matches_a_full_scan_on_random_text(self) -> None:
         rng = random.Random(4)
         vocabulary = [f"w{n}" for n in range(60)]

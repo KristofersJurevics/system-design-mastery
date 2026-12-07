@@ -63,7 +63,8 @@ class InvertedIndex:
         if not lists:
             return []
         # Start from the shortest list: the answer can never be longer than it.
-        result, self.examined = lists[0], len(lists[0])
+        # Copy: returning the index's own list would let a caller edit the index.
+        result, self.examined = list(lists[0]), len(lists[0])
         for other in lists[1:]:
             if len(other) > 8 * len(result):
                 result = self._probe(result, other)
