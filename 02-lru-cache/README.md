@@ -28,9 +28,9 @@ Why doubly linked? To unlink a node you must fix its neighbour on *both* sides, 
 
 All in [lru_cache.py](lru_cache.py):
 
-- [`_unlink`](lru_cache.py#L63-L65) and [`_push_front`](lru_cache.py#L67-L71): two and four pointer swaps. These are the only list operations, and neither loops.
-- [`get`](lru_cache.py#L75-L85): a hit moves the node to the front. Reading counts as using.
-- [`put`](lru_cache.py#L87-L105): updates in place if the key exists. Otherwise, when full, evicts the node just before the tail ([lines 96-101](lru_cache.py#L96-L101)) and returns it, so the caller can see what was dropped.
+- [`_unlink`](lru_cache.py#L65-L67) and [`_push_front`](lru_cache.py#L69-L73): two and four pointer swaps. These are the only list operations, and neither loops.
+- [`get`](lru_cache.py#L77-L87): a hit moves the node to the front. Reading counts as using.
+- [`put`](lru_cache.py#L89-L107): updates in place if the key exists. Otherwise, when full, evicts the node just before the tail ([lines 98-103](lru_cache.py#L98-L103)) and returns it, so the caller can see what was dropped.
 - `__contains__` is a plain check that does *not* count as a use. A test pins this down, because getting it wrong silently changes what gets evicted.
 
 ## Run it
