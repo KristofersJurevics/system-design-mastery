@@ -68,7 +68,8 @@ class LRUCacheTest(unittest.TestCase):
         self.assertAlmostEqual(cache.hit_rate, 2 / 3)
 
     def test_invalid_capacity_raises_value_error(self) -> None:
-        for capacity in (0, -1):
+        # 2.5 must raise too: accepted, it would never equal the entry count, so nothing evicts.
+        for capacity in (0, -1, 2.5):
             with self.subTest(capacity=capacity):
                 with self.assertRaises(ValueError):
                     LRUCache(capacity=capacity)

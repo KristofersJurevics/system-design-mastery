@@ -46,8 +46,10 @@ class LRUCache(Generic[K, V]):
     """
 
     def __init__(self, capacity: int) -> None:
-        if capacity < 1:
-            raise ValueError(f"capacity must be >= 1, got {capacity}")
+        # A float capacity (e.g. from memory / entry_size) would never equal len(self._map),
+        # so the cache would never evict; reject anything that is not a whole number up front.
+        if not isinstance(capacity, int) or isinstance(capacity, bool) or capacity < 1:
+            raise ValueError(f"capacity must be a whole number >= 1, got {capacity!r}")
         self.capacity = capacity
         self.hits = 0
         self.misses = 0
@@ -93,7 +95,7 @@ class LRUCache(Generic[K, V]):
             self._push_front(node)
             return None
         evicted = None
-        if len(self._map) == self.capacity:
+        if len(self._map) >= self.capacity:
             # The node just before the tail sentinel is the least recently used.
             oldest = self._tail.prev
             self._unlink(oldest)
