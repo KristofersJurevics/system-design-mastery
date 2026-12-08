@@ -30,9 +30,9 @@ class TokenBucket:
     """
 
     def __init__(self, capacity: int, refill_rate: float, clock: Clock = time.monotonic) -> None:
-        if capacity < 1:
+        if not capacity >= 1:
             raise ValueError(f"capacity must be >= 1, got {capacity}")
-        if refill_rate <= 0:
+        if not refill_rate > 0:
             raise ValueError(f"refill_rate must be > 0, got {refill_rate}")
         self.capacity = capacity
         self.refill_rate = refill_rate
@@ -78,9 +78,9 @@ class SlidingWindowCounter:
     """
 
     def __init__(self, limit: int, window_seconds: float, clock: Clock = time.monotonic) -> None:
-        if limit < 1:
+        if not limit >= 1:
             raise ValueError(f"limit must be >= 1, got {limit}")
-        if window_seconds <= 0:
+        if not window_seconds > 0:
             raise ValueError(f"window_seconds must be > 0, got {window_seconds}")
         self.limit = limit
         self.window_seconds = window_seconds

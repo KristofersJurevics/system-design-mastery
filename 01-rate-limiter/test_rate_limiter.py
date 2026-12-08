@@ -130,5 +130,17 @@ class SlidingWindowCounterTest(unittest.TestCase):
                     SlidingWindowCounter(limit=limit, window_seconds=seconds, clock=FakeClock())
 
 
+class NaNValidationTest(unittest.TestCase):
+    def test_numeric_settings_reject_nan(self) -> None:
+        nan = float("nan")
+        cases = [(lambda: TokenBucket(nan, 1), "capacity must be >= 1"),
+                 (lambda: TokenBucket(5, nan), "refill_rate must be > 0"),
+                 (lambda: SlidingWindowCounter(nan, 10), "limit must be >= 1"),
+                 (lambda: SlidingWindowCounter(5, nan), "window_seconds must be > 0")]
+        for construct, message in cases:
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                construct()
+
+
 if __name__ == "__main__":
     unittest.main()

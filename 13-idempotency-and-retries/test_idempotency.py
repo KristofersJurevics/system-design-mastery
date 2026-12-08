@@ -124,5 +124,16 @@ class IdempotencyStoreTest(unittest.TestCase):
             IdempotencyStore(ttl_seconds=0)
 
 
+class NaNValidationTest(unittest.TestCase):
+    def test_numeric_settings_reject_nan(self) -> None:
+        with self.assertRaisesRegex(ValueError, "ttl_seconds must be > 0"):
+            IdempotencyStore(float("nan"))
+        for name in ("attempts", "base", "cap"):
+            settings = {"attempts": 2, "base": 1.0, "cap": 10.0, "jitter": False, "rng": random.Random(1)}
+            settings[name] = float("nan")
+            with self.subTest(setting=name), self.assertRaisesRegex(ValueError, "need attempts >= 0"):
+                backoff_delays(**settings)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -125,5 +125,19 @@ class FencedStorageTest(unittest.TestCase):
         self.assertEqual(storage.data["f"], "old")
 
 
+class NaNValidationTest(unittest.TestCase):
+    def test_acquire_and_renew_reject_nan_without_changing_a_lease(self) -> None:
+        locks = LockService(FakeClock())
+        with self.assertRaisesRegex(ValueError, "ttl must be > 0"):
+            locks.acquire("db", "alice", float("nan"))
+        self.assertIsNone(locks.holder("db"))
+        lease = locks.acquire("db", "alice", 10)
+        self.assertEqual(lease.token, 1)
+        with self.assertRaisesRegex(ValueError, "ttl must be > 0"):
+            locks.renew(lease, float("nan"))
+        self.assertEqual(locks.holder("db"), "alice")
+        self.assertEqual(locks.renew(lease, 5).token, lease.token)
+
+
 if __name__ == "__main__":
     unittest.main()

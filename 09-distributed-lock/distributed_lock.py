@@ -53,7 +53,7 @@ class LockService:
 
     def acquire(self, name: str, owner: str, ttl: float) -> Lease | None:
         """A new lease, or None if someone else holds an unexpired one."""
-        if ttl <= 0:
+        if not ttl > 0:
             raise ValueError(f"ttl must be > 0, got {ttl}")
         if self._current(name) is not None:
             return None
@@ -64,7 +64,7 @@ class LockService:
 
     def renew(self, lease: Lease, ttl: float) -> Lease | None:
         """Renew with a positive TTL. None if the lease already expired or changed hands."""
-        if ttl <= 0:
+        if not ttl > 0:
             raise ValueError(f"ttl must be > 0, got {ttl}")
         current = self._current(lease.name)
         if current is None or current.token != lease.token:

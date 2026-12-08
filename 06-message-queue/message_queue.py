@@ -42,11 +42,11 @@ class Message:
 class Queue:
     def __init__(self, name: str, visibility_timeout: float, max_receives: int | None = None,
                  dead_letter: Queue | None = None, clock: Clock = time.monotonic) -> None:
-        if visibility_timeout <= 0:
+        if not visibility_timeout > 0:
             raise ValueError(f"visibility_timeout must be > 0, got {visibility_timeout}")
         if (max_receives is None) != (dead_letter is None):
             raise ValueError("max_receives and dead_letter must be set together")
-        if max_receives is not None and max_receives < 1:
+        if max_receives is not None and not max_receives >= 1:
             raise ValueError(f"max_receives must be >= 1, got {max_receives}")
         self.name = name
         self.visibility_timeout = visibility_timeout

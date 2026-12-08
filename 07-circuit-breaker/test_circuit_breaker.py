@@ -131,5 +131,12 @@ class CircuitBreakerTest(unittest.TestCase):
                     CircuitBreaker(**kwargs)
 
 
+class NaNValidationTest(unittest.TestCase):
+    def test_numeric_settings_reject_nan(self) -> None:
+        for name in ("window_size", "minimum_calls", "failure_rate_threshold", "open_seconds", "half_open_trials"):
+            with self.subTest(setting=name), self.assertRaises(ValueError):
+                CircuitBreaker(**{name: float("nan")})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -53,7 +53,7 @@ class CircuitBreaker:
             raise ValueError("need 1 <= minimum_calls <= window_size")
         if not 0 < failure_rate_threshold <= 1:
             raise ValueError("failure_rate_threshold must be in (0, 1]")
-        if open_seconds <= 0 or half_open_trials < 1:
+        if not open_seconds > 0 or not half_open_trials >= 1:
             raise ValueError("open_seconds must be > 0 and half_open_trials >= 1")
         self.minimum_calls = minimum_calls
         self.failure_rate_threshold = failure_rate_threshold

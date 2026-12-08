@@ -122,5 +122,15 @@ class TopicTest(unittest.TestCase):
             topic.subscribe(queue)
 
 
+class NaNValidationTest(unittest.TestCase):
+    def test_numeric_settings_reject_nan(self) -> None:
+        cases = [(lambda: Queue("q", float("nan")), "visibility_timeout must be > 0"),
+                 (lambda: Queue("q", 10, max_receives=float("nan"), dead_letter=Queue("dead", 10)),
+                  "max_receives must be >= 1")]
+        for construct, message in cases:
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                construct()
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -36,7 +36,7 @@ def backoff_delays(attempts: int, base: float, cap: float, jitter: bool,
     With jitter, each wait is a random point between 0 and that ceiling ("full jitter"), so
     clients that failed at the same moment come back at different moments.
     """
-    if attempts < 0 or base <= 0 or cap < base:
+    if not attempts >= 0 or not base > 0 or not cap >= base:
         raise ValueError("need attempts >= 0, base > 0 and cap >= base")
     delays = []
     # Grow the ceiling incrementally and stop at cap; computing `base * 2 ** attempt`
@@ -62,7 +62,7 @@ class _Entry:
 
 class IdempotencyStore:
     def __init__(self, ttl_seconds: float, clock: Clock = time.monotonic) -> None:
-        if ttl_seconds <= 0:
+        if not ttl_seconds > 0:
             raise ValueError(f"ttl_seconds must be > 0, got {ttl_seconds}")
         self.ttl_seconds = ttl_seconds
         self._clock = clock
